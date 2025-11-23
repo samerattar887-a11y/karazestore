@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Karaze Perfume - عطورات كرزة</title>
+    
+    <script type="importmap">
+    {
+      "imports": {
+        "react/": "https://aistudiocdn.com/react@^19.2.0/",
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+        "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+        "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+        "@supabase/supabase-js": "https://aistudiocdn.com/@supabase/supabase-js@^2.83.0",
+        "jspdf": "https://aistudiocdn.com/jspdf@^3.0.4",
+        "jspdf-autotable": "https://aistudiocdn.com/jspdf-autotable@^5.0.2",
+        "xlsx": "https://aistudiocdn.com/xlsx@^0.18.5"
+      }
+    }
+    </script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style type="text/tailwindcss">
+      body {
+        font-family: 'Inter', 'Tajawal', sans-serif;
+        background-color: #000;
+        color: #e0e0e0;
+      }
+      .admin-bg {
+         background-color: #111111; /* Deeper black for admin */
+         background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+         background-size: 20px 20px;
+      }
+      .font-playfair {
+        font-family: 'Almarai', 'Playfair Display', serif;
+        font-weight: 700;
+        letter-spacing: 0.025em;
+      }
+      /* Muted Gold & Cream Gradient */
+      .gold-gradient-text {
+        @apply bg-gradient-to-r from-yellow-100 via-yellow-300 to-amber-200 bg-clip-text text-transparent;
+      }
+      .gold-gradient-bg {
+        @apply relative overflow-hidden bg-gradient-to-br from-yellow-200 via-amber-300 to-yellow-300 shadow-md shadow-amber-400/10 hover:shadow-lg hover:shadow-amber-400/30 transition-all duration-300 hover:from-amber-300 hover:via-yellow-300 hover:to-amber-400 hover:scale-105;
+      }
+      .gold-gradient-bg::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -125%;
+        width: 50%;
+        height: 100%;
+        background-image: linear-gradient(
+          to right,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.3) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        transform: skewX(-25deg);
+        transition: left 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .gold-gradient-bg:hover::before {
+        left: 125%;
+      }
+      .text-glow {
+         text-shadow: 0 0 8px rgba(253, 230, 138, 0.2), 0 0 16px rgba(252, 211, 77, 0.15);
+      }
+      .hover-glow {
+        transition: filter 0.3s ease-in-out;
+      }
+      .group:hover .hover-glow {
+        filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.6)) drop-shadow(0 0 12px rgba(252, 211, 77, 0.4));
+      }
+      .shine-effect::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background-image: linear-gradient(
+          to right,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.15) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        transform: rotate(25deg);
+        transition: transform 0.8s cubic-bezier(0.2, 1, 0.8, 1);
+      }
+      .shine-effect:hover::after {
+        transform: rotate(25deg) translateX(100%);
+      }
+      .animate-fade-in-quick {
+        animation: fade-in 0.3s ease-in-out;
+      }
+      .animate-fade-slide-down {
+        animation: fade-slide-down 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      }
+      .animate-button-bounce-on-add {
+          animation: button-bounce 0.4s ease-out;
+      }
+      .animate-cart-bounce {
+          animation: cart-bounce 0.6s ease-out;
+      }
+      .cart-button:hover {
+        animation: cart-jiggle 0.6s ease-in-out;
+      }
+      .animate-slide-in-right {
+          animation: slide-in-right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      }
+       .animate-hero-text {
+        animation: hero-text-float 5s ease-in-out infinite, fade-in 1.5s ease-out;
+      }
+       .animate-bar-grow {
+        animation: bar-grow 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        transform-origin: bottom;
+      }
+      .nav-link {
+        position: relative;
+        color: #a0a0a0;
+        transition: color 0.3s;
+      }
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #fde68a; /* amber-200 */
+        transition: width 0.3s ease-in-out;
+      }
+      .nav-link:hover::after,
+      .nav-link-active::after {
+        width: 100%;
+      }
+      .nav-link:hover {
+        color: #ffffff;
+      }
+      .btn-outline-gold {
+         @apply inline-block px-8 py-3 border-2 border-amber-400/80 text-amber-300 font-bold rounded-md transition-all duration-300 relative overflow-hidden;
+      }
+      .btn-outline-gold::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(120deg, transparent, rgba(251, 191, 36, 0.3), transparent);
+        transition: left 0.6s;
+      }
+      .btn-outline-gold:hover {
+         @apply bg-amber-400/10 shadow-lg shadow-amber-400/20 text-white;
+      }
+      .btn-outline-gold:hover::before {
+        left: 100%;
+      }
+      .progress-bar {
+        background-color: #374151; /* gray-700 */
+        border-radius: 9999px;
+        overflow: hidden;
+        height: 0.5rem;
+      }
+      .progress-bar-inner {
+        background-color: #fbbf24; /* amber-400 */
+        height: 100%;
+        border-radius: 9999px;
+        animation: progress-indeterminate 1.5s infinite cubic-bezier(0.65, 0, 0.35, 1);
+      }
+      .admin-table {
+          @apply w-full text-sm text-left text-gray-300;
+      }
+      .admin-table th, .admin-table td {
+          @apply px-4 py-3;
+      }
+      .admin-table thead {
+          @apply text-xs text-gray-400 uppercase bg-gray-800/50;
+      }
+      .admin-table tbody tr {
+          @apply border-b border-gray-800 transition-colors duration-200;
+      }
+       .admin-table tbody tr:not(.no-hover):hover {
+          @apply bg-gray-800/70;
+      }
+      .chart-bar {
+        width: 60%;
+        background-image: linear-gradient(to top, #c7a158, #fde68a);
+        border-radius: 4px 4px 0 0;
+        transition: all 0.3s ease;
+      }
+      .pie-chart {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: var(--chart-colors);
+      }
+      .animate-pulse-subtle {
+        animation: pulse-subtle 2s infinite;
+      }
+      .animate-pulse-bg {
+        animation: pulse-bg 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+
+      /* Landing Page Styles */
+      .landing-page {
+        position: fixed;
+        inset: 0;
+        background-color: #050505;
+        background-image: radial-gradient(ellipse at center, rgba(200, 160, 80, 0.1) 0%, transparent 70%);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .animate-landing-fade-in {
+        animation: landing-fade-in 1s ease-out forwards;
+      }
+      .animate-landing-fade-out {
+        animation: landing-fade-out 0.8s ease-in forwards;
+      }
+      .animate-logo-pulse {
+        animation: logo-pulse 4s ease-in-out infinite;
+      }
+      
+      @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes fade-slide-down {
+        0% { opacity: 0; transform: translateY(-10px) translateX(-50%); }
+        100% { opacity: 1; transform: translateY(0) translateX(-50%); }
+      }
+      @keyframes button-bounce {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+      }
+      @keyframes cart-bounce {
+        0%, 100% { transform: scale(1); }
+        30% { transform: scale(1.2); }
+        50% { transform: scale(0.9); }
+        70% { transform: scale(1.1); }
+      }
+      @keyframes cart-jiggle {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(-5deg); }
+        75% { transform: rotate(5deg); }
+      }
+       @keyframes slide-in-right {
+        from {
+          opacity: 0;
+          transform: translateX(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes hero-text-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+      @keyframes progress-indeterminate {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+      @keyframes bar-grow {
+        from { transform: scaleY(0); }
+        to { transform: scaleY(1); }
+      }
+      @keyframes pulse-subtle {
+        0%, 100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.85;
+        }
+      }
+      @keyframes pulse-bg {
+        0%, 100% {
+          background-color: #1f2937; /* gray-800 */
+        }
+        50% {
+          background-color: #374151; /* gray-700 */
+        }
+      }
+      @keyframes landing-fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes landing-fade-out {
+        from { opacity: 1; }
+        to { opacity: 0; }
+      }
+      @keyframes logo-pulse {
+        0%, 100% {
+          transform: scale(1);
+          filter: drop-shadow(0 0 10px rgba(253, 230, 138, 0.4));
+        }
+        50% {
+          transform: scale(1.05);
+          filter: drop-shadow(0 0 25px rgba(252, 211, 77, 0.7));
+        }
+      }
+      
+      @media print {
+        body * {
+          visibility: hidden !important;
+        }
+        #invoice-container, #invoice-container * {
+          visibility: visible !important;
+        }
+        #invoice-container {
+          position: absolute !important;
+          left: 0 !important;
+          top: 0 !important;
+          right: 0 !important;
+          width: 100% !important;
+        }
+        body {
+          background-color: #fff !important;
+        }
+      }
+    </style>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
